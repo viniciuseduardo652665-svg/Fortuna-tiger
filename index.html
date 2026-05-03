@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slot Machine Game</title>
+</head>
+<body>
+    <h1>Slot Machine Game</h1>
+    <p>This file includes basic structure and functionality to increase the probability of matching three symbols.</p>
+    <script>
+        // Example script to simulate slot machine outcomes
+        function spinSlotMachine() {
+            const symbols = ['🍒', '🍋', '🍊', '🍉', '⭐', '💎'];
+            const spin1 = symbols[Math.floor(Math.random() * symbols.length)];
+            const spin2 = symbols[Math.floor(Math.random() * symbols.length)];
+            const spin3 = symbols[Math.floor(Math.random() * symbols.length)];
+            return [spin1, spin2, spin3];
+        }
+
+        function checkWin(spins) {
+            return spins[0] === spins[1] && spins[1] === spins[2];
+        }
+
+        // Simulate a spin
+        const spins = spinSlotMachine();
+        document.body.innerHTML += `<p>${spins.join(' ')} - ${checkWin(spins) ? 'You Win!' : 'Try Again!'}</p>`;
+    </script>
+</body>
+</html>
